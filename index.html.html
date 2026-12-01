@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Dancing Script & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --font-script: 'Great Vibes', cursive;
+            --font-handwriting: 'Dancing Script', cursive;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: #2b0202;
+            color: #fff;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-script {
+            font-family: var(--font-script);
+        }
+
+        .font-handwriting {
+            font-family: var(--font-handwriting);
+        }
+
+        /* Animação de tremor quando a senha está incorreta */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+
+        .animate-shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Animação suave de flutuação das fotos e corações */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+            50% { transform: translateY(-14px) rotate(calc(var(--rot, 0deg) + 2deg)); }
+        }
+
+        .float-card {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        /* Corações flutuantes */
+        @keyframes riseHeart {
+            0% {
+                transform: translateY(110vh) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-20vh) scale(1.15) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 40;
+            animation: riseHeart linear forwards;
+        }
+
+        /* Efeito de brilho no texto cursivo */
+        .text-glow {
+            text-shadow: 0 0 25px rgba(255, 182, 193, 0.65), 0 4px 12px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Estilo vidro fosco (Glassmorphism) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .glass-dark {
+            background: rgba(45, 4, 10, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 192, 203, 0.2);
+        }
+
+        /* Polaroid Card */
+        .polaroid {
+            background: #fff;
+            padding: 10px 10px 28px 10px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.06) rotate(0deg) !important;
+            z-index: 30;
+            box-shadow: 0 20px 45px rgba(255, 105, 135, 0.45);
+        }
+
+        /* Transição de abertura */
+        .lock-screen-exit {
+            opacity: 0;
+            transform: scale(1.08);
+            pointer-events: none;
+            transition: opacity 0.85s ease, transform 0.85s ease;
+        }
+
+        /* Efeito pulsante do coração */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.18); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.12); }
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 2s infinite ease-in-out;
+        }
+
+        /* Revelação ao rolar a página */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-500 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- TELA 0: BLOQUEIO COM SENHA SECRETA (070710)                           -->
+    <!-- ===================================================================== -->
+    <div id="lock-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-4 bg-gradient-to-br from-[#ffdde1] via-[#ee9ca7] to-[#b91d47] overflow-hidden">
+        <!-- Corações decorativos suaves no fundo da tela de bloqueio -->
+        <div id="lock-bg-hearts" class="absolute inset-0 pointer-events-none overflow-hidden opacity-40"></div>
+
+        <!-- Cartão do Teclado -->
+        <div id="keypad-card" class="relative z-10 w-full max-w-xs sm:max-w-sm rounded-3xl p-6 sm:p-8 bg-white/30 backdrop-blur-xl border border-white/50 shadow-2xl text-center">
+            <!-- Ícone de Coração Pulsante -->
+            <div class="mx-auto mb-3 w-14 h-14 rounded-full bg-rose-600/90 flex items-center justify-center shadow-lg animate-heartbeat">
+                <svg class="w-7 h-7 text-white fill-current" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <h1 class="text-rose-950 font-bold text-xl sm:text-2xl tracking-tight mb-1">
+                Digite a senha secreta 💕
+            </h1>
+            <p id="lock-subtitle" class="text-rose-900/80 text-xs sm:text-sm font-medium mb-6">
+                Uma surpresa especial espera por você
+            </p>
+
+            <!-- 6 Bolinhas Indicadoras da Senha -->
+            <div id="pin-dots" class="flex items-center justify-center gap-3 mb-7">
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-rose-800/60 bg-transparent transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-rose-800/60 bg-transparent transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-rose-800/60 bg-transparent transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-rose-800/60 bg-transparent transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-rose-800/60 bg-transparent transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-rose-800/60 bg-transparent transition-all duration-200"></span>
+            </div>
+
+            <!-- Teclado Numérico (Estilo iOS / Vídeo) -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-[260px] mx-auto">
+                <button type="button" onclick="pressDigit('1')" class="key-btn h-14 sm:h-16 rounded-full bg-white/65 hover:bg-white active:scale-90 text-rose-950 font-semibold text-xl sm:text-2xl shadow-sm transition-all flex items-center justify-center">1</button>
+                <button type="button" onclick="pressDigit('2')" class="key-btn h-14 sm:h-16 rounded-full bg-white/65 hover:bg-white active:scale-90 text-rose-950 font-semibold text-xl sm:text-2xl shadow-sm transition-all flex items-center justify-center">2</button>
+                <button type="button" onclick="pressDigit('3')" class="key-btn h-14 sm:h-16 rounded-full bg-white/65 hover:bg-white active:scale-90 text-rose-950 font-semibold text-xl sm:text-2xl shadow-sm transition-all flex items-center justify-center">3</button>
+                <button type="button" onclick="pressDigit('4')" class="key-btn h-14 sm:h-16 rounded-full bg-white/65 hover:bg-white active:scale-90 text-rose-950 font-semibold text-xl sm:text-2xl shadow-sm transition-all flex items-center justify-center">4</button>
+                <button type="button" onclick="pressDigit('5')" class="key-btn h-14 sm:h-16 rounded-full bg-white/65 hover:bg-white active:scale-90 text-rose-950 font-semibold text-xl sm:text-2xl shadow-sm transition-all flex items-center justify-center">5</button>
+                <button type="button" onclick="pressDigit('6')" class="key-btn h-14 sm:h-16 rounded-full bg-white/65 hover:bg-white active:scale-90 text-rose-950 font-semibold text-xl sm:text-2xl shadow-sm transition-all flex items-center justify-center">6</button>
+                <button type="button" onclick="pressDigit('7')" class="key-btn h-14 sm:h-16 rounded-full bg-white/65 hover:bg-white active:scale-90 text-rose-950 font-semibold text-xl sm:text-2xl shadow-sm transition-all flex items-center justify-center">7</button>
+                <button type="button" onclick="pressDigit('8')" class="key-btn h-14 sm:h-16 rounded-full bg-white/65 hover:bg-white active:scale-90 text-rose-950 font-semibold text-xl sm:text-2xl shadow-sm transition-all flex items-center justify-center">8</button>
+                <button type="button" onclick="pressDigit('9')" class="key-btn h-14 sm:h-16 rounded-full bg-white/65 hover:bg-white active:scale-90 text-rose-950 font-semibold text-xl sm:text-2xl shadow-sm transition-all flex items-center justify-center">9</button>
+                
+                <!-- Botão Limpar -->
+                <button type="button" onclick="clearPin()" class="h-14 sm:h-16 rounded-full bg-rose-950/10 hover:bg-rose-950/20 active:scale-90 text-rose-950 text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center">
+                    Limpar
+                </button>
+                <!-- Número 0 -->
+                <button type="button" onclick="pressDigit('0')" class="key-btn h-14 sm:h-16 rounded-full bg-white/65 hover:bg-white active:scale-90 text-rose-950 font-semibold text-xl sm:text-2xl shadow-sm transition-all flex items-center justify-center">0</button>
+                <!-- Apagar último dígito -->
+                <button type="button" onclick="backspacePin()" aria-label="Apagar" class="h-14 sm:h-16 rounded-full bg-rose-950/10 hover:bg-rose-950/20 active:scale-90 text-rose-950 transition-all flex items-center justify-center">
+                    <i data-lucide="delete" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CONTEÚDO PRINCIPAL DO SITE (REVELADO APÓS A SENHA)                    -->
+    <!-- ===================================================================== -->
+    <main id="main-content" class="hidden opacity-0 transition-opacity duration-1000">
+
+        <!-- ================================================================= -->
+        <!-- SEÇÃO 1: HERO COM FOTOS NO PLANO DE FUNDO E COLAGEM POLAROID      -->
+        <!-- ================================================================= -->
+        <section class="relative min-h-screen w-full flex flex-col items-center justify-center px-4 py-16 overflow-hidden bg-gradient-to-b from-[#4a0404] via-[#7a0612] to-[#3a0308]">
+            
+            <!-- Mosaico de Fotos no Plano de Fundo (Igual ao vídeo, com as 4 fotos do casal) -->
+            <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+                <!-- Camada de escurecimento suave para manter contraste perfeito do texto -->
+                <div class="absolute inset-0 bg-gradient-to-b from-[#3b0206]/65 via-[#5c050d]/55 to-[#3a0308]/90 z-10"></div>
+
+                <!-- Grade responsiva de fotos flutuantes no plano de fundo -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 p-3 sm:p-6 w-full h-full opacity-55 scale-105">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl float-card" style="--rot: -3deg; animation-delay: 0s;">
+                        <img data-photo-slot="1" src="1.jpeg" alt="Nós dois 1" class="w-full h-full object-cover" onerror="handleImageFallback(this, 1)">
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl float-card" style="--rot: 2deg; animation-delay: 1.2s;">
+                        <img data-photo-slot="2" src="2.jpeg" alt="Nós dois 2" class="w-full h-full object-cover" onerror="handleImageFallback(this, 2)">
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl float-card" style="--rot: -2deg; animation-delay: 2.4s;">
+                        <img data-photo-slot="3" src="3.jpeg" alt="Nós dois 3" class="w-full h-full object-cover" onerror="handleImageFallback(this, 3)">
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl float-card" style="--rot: 3deg; animation-delay: 0.8s;">
+                        <img data-photo-slot="4" src="4.jpeg" alt="Nós dois 4" class="w-full h-full object-cover" onerror="handleImageFallback(this, 4)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteúdo Central da Primeira Parte -->
+            <div class="relative z-20 max-w-5xl mx-auto text-center flex flex-col items-center">
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-rose-100 text-xs sm:text-sm font-medium tracking-wide shadow-lg">
+                        <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+                        Desde 05 de Novembro de 2026
+                    </span>
+
+                    <!-- Botão discreto para selecionar fotos do dispositivo caso necessário -->
+                    <label for="photo-picker" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-panel hover:bg-white/25 text-rose-100 text-xs font-medium cursor-pointer transition-all shadow-lg" title="Trocar ou carregar fotos do seu aparelho">
+                        <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                        <span>Trocar fotos</span>
+                    </label>
+                    <input id="photo-picker" type="file" accept="image/*" multiple class="hidden" onchange="handleManualPhotoUpload(event)">
+                </div>
+
+                <h1 class="font-script text-5xl sm:text-7xl md:text-8xl text-white text-glow leading-tight mb-4 px-2">
+                    Eu te amo muito, meu amor
+                </h1>
+
+                <p class="text-rose-100/90 text-sm sm:text-lg max-w-xl mx-auto font-light mb-10">
+                    Cada momento ao seu lado transforma dias comuns nas minhas memórias favoritas.
+                </p>
+
+                <!-- Galeria Polaroid Interativa das 4 Fotos (Para ver cada detalhe bem nítido) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full max-w-4xl px-2 mb-10">
+                    <div class="polaroid -rotate-3 cursor-pointer" onclick="openPhotoModalBySlot(1, 'Nosso momento doce ❤️')">
+                        <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-rose-950">
+                            <img data-photo-slot="1" src="1_2.jpeg" alt="Foto 1" class="w-full h-full object-cover" onerror="handleImageFallback(this, 1)">
+                        </div>
+                        <p class="font-handwriting text-rose-950 text-lg sm:text-xl mt-2 font-bold">Meu lugar favorito</p>
+                    </div>
+
+                    <div class="polaroid rotate-2 cursor-pointer" onclick="openPhotoModalBySlot(2, 'Nossas caretas e risadas 😍')">
+                        <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-rose-950">
+                            <img data-photo-slot="2" src="2_2.jpeg" alt="Foto 2" class="w-full h-full object-cover" onerror="handleImageFallback(this, 2)">
+                        </div>
+                        <p class="font-handwriting text-rose-950 text-lg sm:text-xl mt-2 font-bold">Sempre sorrindo</p>
+                    </div>
+
+                    <div class="polaroid -rotate-2 cursor-pointer" onclick="openPhotoModalBySlot(3, 'Você ilumina meus dias ✨')">
+                        <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-rose-950">
+                            <img data-photo-slot="3" src="3_2.jpeg" alt="Foto 3" class="w-full h-full object-cover" onerror="handleImageFallback(this, 3)">
+                        </div>
+                        <p class="font-handwriting text-rose-950 text-lg sm:text-xl mt-2 font-bold">Minha melhor escolha</p>
+                    </div>
+
+                    <div class="polaroid rotate-3 cursor-pointer" onclick="openPhotoModalBySlot(4, 'Juntos em cada passo 💕')">
+                        <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-rose-950">
+                            <img data-photo-slot="4" src="4_2.jpeg" alt="Foto 4" class="w-full h-full object-cover" onerror="handleImageFallback(this, 4)">
+                        </div>
+                        <p class="font-handwriting text-rose-950 text-lg sm:text-xl mt-2 font-bold">Eu & Você</p>
+                    </div>
+                </div>
+
+                <!-- Botão de descer -->
+                <a href="#carta-amor" class="inline-flex flex-col items-center gap-1 text-rose-200 hover:text-white transition-colors text-xs uppercase tracking-widest">
+                    <span>Ler minha carta</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 animate-bounce"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SEÇÃO 2: CONTADOR DE DIAS (DESDE 05/11) & CARTA ROMÂNTICA         -->
+        <!-- ================================================================= -->
+        <section id="carta-amor" class="relative py-20 px-4 bg-gradient-to-b from-[#3a0308] via-[#4f040b] to-[#2e0206]">
+            <div class="max-w-3xl mx-auto">
+
+                <!-- Contador de Dias Juntos (05/11/2026 até hoje = 26 dias) -->
+                <div class="reveal glass-dark rounded-3xl p-6 sm:p-8 mb-12 text-center shadow-2xl border border-rose-400/20">
+                    <p class="text-rose-300 text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold mb-2">
+                        Nossa história começou em 05/11/2026
+                    </p>
+                    <h2 class="font-script text-4xl sm:text-5xl text-white mb-6">
+                        Cada segundo ao seu lado
+                    </h2>
+
+                    <!-- Cards do Contador -->
+                    <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto">
+                        <div class="rounded-2xl bg-rose-950/80 border border-rose-400/25 p-3 sm:p-4 shadow-inner">
+                            <span id="counter-days" class="block text-2xl sm:text-4xl font-bold text-rose-300">26</span>
+                            <span class="text-[11px] sm:text-xs text-rose-100/75 uppercase tracking-wider">Dias</span>
+                        </div>
+                        <div class="rounded-2xl bg-rose-950/80 border border-rose-400/25 p-3 sm:p-4 shadow-inner">
+                            <span id="counter-hours" class="block text-2xl sm:text-4xl font-bold text-white">00</span>
+                            <span class="text-[11px] sm:text-xs text-rose-100/75 uppercase tracking-wider">Horas</span>
+                        </div>
+                        <div class="rounded-2xl bg-rose-950/80 border border-rose-400/25 p-3 sm:p-4 shadow-inner">
+                            <span id="counter-minutes" class="block text-2xl sm:text-4xl font-bold text-white">00</span>
+                            <span class="text-[11px] sm:text-xs text-rose-100/75 uppercase tracking-wider">Min</span>
+                        </div>
+                        <div class="rounded-2xl bg-rose-950/80 border border-rose-400/25 p-3 sm:p-4 shadow-inner">
+                            <span id="counter-seconds" class="block text-2xl sm:text-4xl font-bold text-rose-400">00</span>
+                            <span class="text-[11px] sm:text-xs text-rose-100/75 uppercase tracking-wider">Seg</span>
+                        </div>
+                    </div>
+
+                    <p class="mt-5 text-rose-200/90 text-sm sm:text-base font-medium">
+                        Já são <strong class="text-white font-bold">26 dias</strong> incríveis desde o dia 05/11, e eu mal posso esperar por todos os anos que ainda vamos viver juntos.
+                    </p>
+                </div>
+
+                <!-- Carta de Amor (Estilo do vídeo) -->
+                <div class="reveal relative rounded-3xl p-8 sm:p-12 bg-[#fff9f9] text-rose-950 shadow-[0_25px_60px_rgba(0,0,0,0.65)] border border-rose-200">
+                    <!-- Selo de coração no topo -->
+                    <div class="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center mx-auto -mt-14 mb-6 shadow-lg border-4 border-[#4f040b]">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="font-script text-4xl sm:text-5xl text-rose-800 text-center mb-6">
+                        Meu Amor,
+                    </h3>
+
+                    <div class="font-handwriting text-2xl sm:text-[28px] leading-relaxed text-rose-950/90 space-y-4 text-center">
+                        <p>
+                            E de todas cartas de amor que ja fiz pra ti tenho certeza que nenhuma delas foi capaz de expressar realmente o que sinto. Desde que te vi pela primeira vez senti que fosse a ultima, ultima vez que ficaria sozinho, ultima vez procurando por outras pessoas e seria tudo como se fosse a ultima vez que iria me apaixonar, e aparentemente o amor esta sendo como se fosse minha ultima oportunidade de amar, e eu estou te amando por cada segundo
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-rose-200/80 text-center">
+                        <p class="font-script text-3xl sm:text-4xl text-rose-700">
+                            Com o maximo de amor que eu poderia amar alguem
+                        </p>
+                        <p class="text-rose-900 font-semibold text-sm sm:text-base mt-1">
+                            Seu namorado
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SEÇÃO 3: NOSSAS MÚSICAS (WIDGETS OFICIAIS DO SPOTIFY)             -->
+        <!-- ================================================================= -->
+        <section id="nossas-musicas" class="relative py-20 px-4 bg-gradient-to-b from-[#2e0206] via-[#45030a] to-[#2b0202]">
+            <div class="max-w-4xl mx-auto">
+                <div class="reveal text-center mb-12">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-3">
+                        <i data-lucide="music" class="w-3.5 h-3.5"></i> Trilha Sonora do Nosso Amor
+                    </span>
+                    <h2 class="font-script text-5xl sm:text-6xl text-white text-glow mb-3">
+                        Nossas Músicas
+                    </h2>
+                    <p class="text-rose-200/80 text-sm sm:text-base max-w-lg mx-auto">
+                        Aperte o play para ouvir as músicas que têm a nossa cara e me fazem lembrar de você.
+                    </p>
+                </div>
+
+                <!-- Grid com os 3 Widgets Reais do Spotify (Igual ao vídeo!) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Música 1: PENSANDO EM MIM - Matchola -->
+                    <div class="reveal glass-dark rounded-3xl p-4 shadow-2xl border border-rose-300/20 flex flex-col justify-between hover:border-rose-300/50 transition-all">
+                        <div class="mb-3 flex items-center justify-between px-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-rose-300">#01 Favorita</span>
+                            <span class="text-xs text-rose-200/60">Spotify</span>
+                        </div>
+                        <iframe 
+                            style="border-radius:16px" 
+                            src="https://open.spotify.com/embed/track/5irWao94uuCfkiMyttfFJ0?utm_source=generator&theme=0" 
+                            width="100%" 
+                            height="352" 
+                            frameBorder="0" 
+                            allowfullscreen="" 
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                            loading="lazy"
+                            title="PENSANDO EM MIM - Matchola">
+                        </iframe>
+                    </div>
+
+                    <!-- Música 2: Preciso Dizer Que Te Amo - Cazuza, Bebel Gilberto -->
+                    <div class="reveal glass-dark rounded-3xl p-4 shadow-2xl border border-rose-300/20 flex flex-col justify-between hover:border-rose-300/50 transition-all" style="transition-delay: 120ms;">
+                        <div class="mb-3 flex items-center justify-between px-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-rose-300">#02 Declaração</span>
+                            <span class="text-xs text-rose-200/60">Spotify</span>
+                        </div>
+                        <iframe 
+                            style="border-radius:16px" 
+                            src="https://open.spotify.com/embed/track/0zLs0xjw4MYcMiXHsOvSgk?utm_source=generator&theme=0" 
+                            width="100%" 
+                            height="352" 
+                            frameBorder="0" 
+                            allowfullscreen="" 
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                            loading="lazy"
+                            title="Preciso Dizer Que Te Amo - Cazuza, Bebel Gilberto">
+                        </iframe>
+                    </div>
+
+                    <!-- Música 3: Vagabundo também ama / Vida longa mundo pequeno - acústico -->
+                    <div class="reveal glass-dark rounded-3xl p-4 shadow-2xl border border-rose-300/20 flex flex-col justify-between hover:border-rose-300/50 transition-all" style="transition-delay: 240ms;">
+                        <div class="mb-3 flex items-center justify-between px-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-rose-300">#03 Nossa Vibe</span>
+                            <span class="text-xs text-rose-200/60">Spotify</span>
+                        </div>
+                        <iframe 
+                            style="border-radius:16px" 
+                            src="https://open.spotify.com/embed/track/2DgQLg0xllUwBwAtMsYiNH?utm_source=generator&theme=0" 
+                            width="100%" 
+                            height="352" 
+                            frameBorder="0" 
+                            allowfullscreen="" 
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                            loading="lazy"
+                            title="Vagabundo também ama / Vida longa mundo pequeno - acústico">
+                        </iframe>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SEÇÃO 4: ENCERRAMENTO ("EU TE AMO DAQUI ATÉ A LUA, IDA E VOLTA")   -->
+        <!-- ================================================================= -->
+        <section class="relative min-h-[85vh] flex flex-col items-center justify-center px-4 py-20 text-center overflow-hidden bg-gradient-to-t from-[#1f0103] via-[#59040d] to-[#2b0202]">
+            <!-- Fundo estrelado/corações suaves -->
+            <div id="finale-hearts-bg" class="absolute inset-0 pointer-events-none"></div>
+
+            <div class="reveal relative z-10 max-w-3xl mx-auto">
+                <div class="mx-auto mb-6 w-20 h-20 rounded-full bg-rose-600/30 border border-rose-400/40 flex items-center justify-center shadow-[0_0_50px_rgba(244,63,94,0.6)] animate-heartbeat">
+                    <span class="text-4xl">❤️</span>
+                </div>
+
+                <h2 class="font-script text-5xl sm:text-7xl md:text-8xl text-white text-glow leading-tight mb-6">
+                    Eu te amo daqui até a lua, ida e volta
+                </h2>
+
+                <p class="text-rose-200/85 text-base sm:text-lg max-w-md mx-auto mb-10 font-light">
+                    Obrigado por fazer parte da minha vida. Hoje, amanhã e sempre.
+                </p>
+
+                <button type="button" onclick="burstHearts(28)" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500 active:scale-95 text-white font-semibold text-sm sm:text-base shadow-[0_10px_30px_rgba(225,29,72,0.5)] transition-all cursor-pointer">
+                    <span>Enviar chuva de amor</span>
+                    <span class="text-lg">💖</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL PARA AMPLIAR AS FOTOS POLAROID                                  -->
+    <!-- ===================================================================== -->
+    <div id="photo-modal" onclick="closePhotoModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div onclick="event.stopPropagation()" class="bg-white p-3 pb-6 rounded-2xl max-w-sm w-full shadow-2xl transform transition-all">
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-xl bg-rose-950">
+                <img id="modal-img" src="1_2.jpeg" alt="Foto ampliada" class="w-full h-full object-cover">
+            </div>
+            <div class="mt-4 flex items-center justify-between px-2">
+                <p id="modal-caption" class="font-handwriting text-rose-950 text-2xl font-bold"></p>
+                <button type="button" onclick="closePhotoModal()" class="px-3 py-1 rounded-full bg-rose-100 text-rose-900 text-xs font-bold hover:bg-rose-200">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPTS DE INTERATIVIDADE, SENHA E CONTADOR DE DIAS                   -->
+    <!-- ===================================================================== -->
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // =====================================================================
+        // GERENCIAMENTO DAS FOTOS (1_2.jpeg, 2_2.jpeg, 3_2.jpeg, 4_2.jpeg)
+        // =====================================================================
+        const photoSources = {
+            1: "1_2.jpeg",
+            2: "2_2.jpeg",
+            3: "3_2.jpeg",
+            4: "4_2.jpeg"
+        };
+
+        // Fallback inteligente: tenta o nome original (1.jpeg) antes de usar placeholder
+        function handleImageFallback(imgEl, slot) {
+            const altFile = `${slot}.jpeg`;
+            if (!imgEl.dataset.triedAlt) {
+                imgEl.dataset.triedAlt = "true";
+                imgEl.src = altFile;
+                photoSources[slot] = altFile;
+                return;
+            }
+            imgEl.onerror = null;
+            imgEl.src = `https://placehold.co/600x800/7a0612/ffffff?text=Foto+${slot}`;
+        }
+
+        // Permite trocar as 4 fotos direto pelo navegador caso abra fora da pasta das imagens
+        function handleManualPhotoUpload(event) {
+            const files = Array.from(event.target.files || []).slice(0, 4);
+            if (!files.length) return;
+
+            files.forEach((file, index) => {
+                const slot = index + 1;
+                const objectUrl = URL.createObjectURL(file);
+                photoSources[slot] = objectUrl;
+
+                document.querySelectorAll(`img[data-photo-slot="${slot}"]`).forEach((img) => {
+                    img.removeAttribute("data-tried-alt");
+                    img.src = objectUrl;
+                });
+            });
+        }
+
+        // Configuração da senha secreta solicitada: 070710
+        const SECRET_PIN = "070710";
+        let currentPin = "";
+
+        // =====================================================================
+        // FUNÇÕES DO TECLADO DE SENHA (REGISTRADAS GLOBALMENTE NO WINDOW)
+        // =====================================================================
+        function updatePinDots() {
+            const dots = document.querySelectorAll("#pin-dots .pin-dot");
+            dots.forEach((dot, idx) => {
+                if (idx < currentPin.length) {
+                    dot.classList.remove("bg-transparent", "border-rose-800/60");
+                    dot.classList.add("bg-rose-700", "border-rose-700", "scale-125");
+                } else {
+                    dot.classList.add("bg-transparent", "border-rose-800/60");
+                    dot.classList.remove("bg-rose-700", "border-rose-700", "scale-125");
+                }
+            });
+        }
+
+        function pressDigit(digit) {
+            if (currentPin.length >= 6) return;
+            currentPin += String(digit);
+            updatePinDots();
+
+            if (currentPin.length === 6) {
+                setTimeout(validatePin, 180);
+            }
+        }
+
+        function clearPin() {
+            currentPin = "";
+            updatePinDots();
+            const subtitle = document.getElementById("lock-subtitle");
+            if (subtitle) {
+                subtitle.textContent = "Uma surpresa especial espera por você";
+                subtitle.classList.remove("text-red-950", "font-bold");
+            }
+        }
+
+        function backspacePin() {
+            if (currentPin.length > 0) {
+                currentPin = currentPin.slice(0, -1);
+                updatePinDots();
+            }
+        }
+
+        function validatePin() {
+            const keypadCard = document.getElementById("keypad-card");
+            const subtitle = document.getElementById("lock-subtitle");
+
+            if (currentPin === SECRET_PIN) {
+                unlockSite();
+            } else {
+                if (keypadCard) {
+                    keypadCard.classList.remove("animate-shake");
+                    void keypadCard.offsetWidth;
+                    keypadCard.classList.add("animate-shake");
+                }
+                if (subtitle) {
+                    subtitle.textContent = "Senha incorreta, tente novamente 💔";
+                    subtitle.classList.add("text-red-950", "font-bold");
+                }
+                setTimeout(() => {
+                    currentPin = "";
+                    updatePinDots();
+                }, 420);
+            }
+        }
+
+        function unlockSite() {
+            const lockScreen = document.getElementById("lock-screen");
+            const mainContent = document.getElementById("main-content");
+
+            burstHearts(30);
+
+            if (lockScreen) {
+                lockScreen.classList.add("lock-screen-exit");
+            }
+
+            setTimeout(() => {
+                if (lockScreen) lockScreen.style.display = "none";
+                if (mainContent) {
+                    mainContent.classList.remove("hidden");
+                    requestAnimationFrame(() => {
+                        mainContent.classList.remove("opacity-0");
+                        mainContent.classList.add("opacity-100");
+                    });
+                }
+                initScrollReveal();
+                startLoveCounter();
+            }, 650);
+        }
+
+        // Suporte a digitação pelo teclado físico na tela de bloqueio
+        document.addEventListener("keydown", (event) => {
+            const lockScreen = document.getElementById("lock-screen");
+            if (!lockScreen || lockScreen.style.display === "none") return;
+
+            if (/^[0-9]$/.test(event.key)) {
+                pressDigit(event.key);
+            } else if (event.key === "Backspace") {
+                backspacePin();
+            } else if (event.key === "Escape") {
+                clearPin();
+            }
+        });
+
+        // =====================================================================
+        // CONTADOR AO VIVO DESDE 05/11/2026 (26 DIAS ATÉ 01/12/2026)
+        // =====================================================================
+        function startLoveCounter() {
+            const startDate = new Date(2026, 10, 5, 0, 0, 0); // 05 de Novembro de 2026
+
+            function updateCounter() {
+                const now = new Date();
+                let diffMs = now.getTime() - startDate.getTime();
+                if (diffMs < 0) diffMs = 0;
+
+                const totalSeconds = Math.floor(diffMs / 1000);
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                const daysEl = document.getElementById("counter-days");
+                const hoursEl = document.getElementById("counter-hours");
+                const minutesEl = document.getElementById("counter-minutes");
+                const secondsEl = document.getElementById("counter-seconds");
+
+                if (daysEl) daysEl.textContent = String(days);
+                if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+                if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, "0");
+                if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, "0");
+            }
+
+            updateCounter();
+            setInterval(updateCounter, 1000);
+        }
+
+        // =====================================================================
+        // CHUVA DE CORAÇÕES FLUTUANTES
+        // =====================================================================
+        function spawnSingleHeart() {
+            const heart = document.createElement("div");
+            const emojis = ["❤️", "💖", "💕", "💗", "💓", "🌹"];
+            heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.className = "floating-heart select-none";
+            heart.style.left = `${Math.random() * 94 + 2}vw`;
+            heart.style.fontSize = `${Math.floor(Math.random() * 18) + 16}px`;
+            const duration = Math.random() * 2.5 + 3.2;
+            heart.style.animationDuration = `${duration}s`;
+
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000 + 200);
+        }
+
+        function burstHearts(count = 20) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(spawnSingleHeart, i * 85);
+            }
+        }
+
+        // Corações sutis no fundo da tela de bloqueio
+        (function initLockHearts() {
+            const container = document.getElementById("lock-bg-hearts");
+            if (!container) return;
+            for (let i = 0; i < 16; i++) {
+                const span = document.createElement("span");
+                span.textContent = i % 2 === 0 ? "❤️" : "💕";
+                span.style.position = "absolute";
+                span.style.left = `${(i * 6.5) % 95}%`;
+                span.style.top = `${(i * 17) % 90}%`;
+                span.style.fontSize = `${18 + (i % 4) * 8}px`;
+                span.style.opacity = "0.55";
+                container.appendChild(span);
+            }
+        })();
+
+        // =====================================================================
+        // MODAL DAS FOTOS POLAROID
+        // =====================================================================
+        function openPhotoModalBySlot(slot, caption) {
+            const modal = document.getElementById("photo-modal");
+            const activeImg = document.querySelector(`img[data-photo-slot="${slot}"]`);
+            document.getElementById("modal-img").src = activeImg ? activeImg.src : photoSources[slot];
+            document.getElementById("modal-caption").textContent = caption;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closePhotoModal() {
+            const modal = document.getElementById("photo-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // =====================================================================
+        // ANIMAÇÃO DE REVELAÇÃO AO ROLAR A PÁGINA
+        // =====================================================================
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            reveals.forEach((el) => observer.observe(el));
+        }
+
+        // Garante todas as funções anexadas explicitamente ao escopo global window
+        window.pressDigit = pressDigit;
+        window.clearPin = clearPin;
+        window.backspacePin = backspacePin;
+        window.burstHearts = burstHearts;
+        window.openPhotoModalBySlot = openPhotoModalBySlot;
+        window.closePhotoModal = closePhotoModal;
+        window.handleImageFallback = handleImageFallback;
+        window.handleManualPhotoUpload = handleManualPhotoUpload;
+    </script>
+</body>
+</html>
